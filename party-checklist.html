@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Housewarming Party Checklist</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@500,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #edeae5; --color-border: #d4d1ca; --color-text: #28251d; --color-text-muted: #6f6b63; --color-text-faint: #9b978f; --color-primary: #01696f; --color-primary-hover: #0c4e54; --color-primary-highlight: #dbeceb; --color-success: #437a22; --color-danger: #964219; --shadow-sm: 0 1px 2px rgba(20,20,20,.06); --shadow-md: 0 10px 24px rgba(20,20,20,.08); --radius-sm: .5rem; --radius-md: .9rem; --radius-lg: 1.25rem; --radius-full: 9999px; --font-display: 'Boska', Georgia, serif; --font-body: 'Satoshi', Inter, sans-serif; --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-surface-offset: #2a2825; --color-border: #393836; --color-text: #ece7df; --color-text-muted: #b3aea6; --color-text-faint: #7d786f; --color-primary: #4f98a3; --color-primary-hover: #79b7c0; --color-primary-highlight: #243639; --color-success: #7db25d; --color-danger: #cc8a63; --shadow-sm: 0 1px 2px rgba(0,0,0,.22); --shadow-md: 0 10px 28px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100dvh; font-family: var(--font-body); font-size: var(--text-base); line-height: 1.5; color: var(--color-text); background: linear-gradient(180deg, var(--color-bg), var(--color-surface)); }
+    button, input { font: inherit; }
+    .app { max-width: 980px; margin: 0 auto; padding: var(--space-4); }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: var(--space-4); top: var(--space-4); background: var(--color-surface); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--color-bg) 82%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); }
+    .header-inner { max-width: 980px; margin: 0 auto; padding: var(--space-3) var(--space-4); display: flex; gap: var(--space-3); align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: var(--space-3); }
+    .logo { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 45%, white)); display: grid; place-items: center; color: white; box-shadow: var(--shadow-sm); }
+    .logo svg { width: 22px; height: 22px; }
+    h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1; letter-spacing: -.02em; }
+    .sub { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .header-actions { display: flex; gap: var(--space-2); align-items: center; }
+    .icon-btn, .pill-btn, .add-btn { min-height: 44px; min-width: 44px; border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-full); transition: transform var(--transition), background var(--transition), border-color var(--transition); }
+    .icon-btn:active, .pill-btn:active, .add-btn:active { transform: translateY(1px) scale(.99); }
+    .hero { padding: var(--space-6) 0 var(--space-4); display: grid; gap: var(--space-4); }
+    .hero-card { background: var(--color-surface-2); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); }
+    .hero-top { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: flex-start; }
+    .hero p { margin: 0; color: var(--color-text-muted); max-width: 62ch; }
+    .stats { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-4); }
+    .stat { background: var(--color-primary-highlight); color: var(--color-text); border-radius: var(--radius-full); padding: .55rem .85rem; font-size: var(--text-sm); }
+    .toolbar { display: grid; grid-template-columns: 1fr; gap: var(--space-3); margin: var(--space-2) 0 var(--space-5); }
+    .search-wrap, .add-wrap { display: flex; gap: var(--space-2); }
+    .field { width: 100%; min-height: 48px; border-radius: var(--radius-full); border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); background: var(--color-surface); padding: 0 1rem; color: var(--color-text); }
+    .field::placeholder { color: var(--color-text-faint); }
+    .pill-btn, .add-btn { padding: 0 1rem; }
+    .add-btn { background: var(--color-primary); color: white; border-color: transparent; }
+    .add-btn:hover { background: var(--color-primary-hover); }
+    .grid { display: grid; gap: var(--space-4); }
+    .category { background: var(--color-surface-2); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); border-radius: var(--radius-lg); overflow: clip; box-shadow: var(--shadow-sm); }
+    .category-header { display: flex; gap: var(--space-3); align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-4) var(--space-3); border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
+    .category-title { display: flex; flex-direction: column; gap: .15rem; }
+    h2 { margin: 0; font-size: var(--text-lg); line-height: 1.15; }
+    .count { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .category-body { padding: var(--space-2) var(--space-3) var(--space-3); }
+    .item { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; padding: .8rem; border-radius: var(--radius-md); }
+    .item:hover { background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface)); }
+    .item.done .item-text { text-decoration: line-through; color: var(--color-text-faint); }
+    .check { appearance: none; width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid color-mix(in srgb, var(--color-text) 20%, transparent); background: var(--color-surface); display: grid; place-items: center; margin: 0; }
+    .check:checked { background: var(--color-success); border-color: var(--color-success); }
+    .check:checked::after { content: '✓'; color: white; font-size: 15px; font-weight: 700; }
+    .item-text { font-size: var(--text-base); }
+    .ghost-btn { min-height: 40px; border-radius: var(--radius-full); padding: 0 .8rem; background: transparent; color: var(--color-text-muted); border: 1px solid transparent; }
+    .ghost-btn:hover { border-color: color-mix(in srgb, var(--color-text) 10%, transparent); background: var(--color-surface); }
+    .footer-note { color: var(--color-text-muted); font-size: var(--text-sm); padding: var(--space-6) 0 var(--space-8); text-align: center; }
+    .empty { padding: var(--space-6); text-align: center; color: var(--color-text-muted); }
+    @media (min-width: 760px) {
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Party checklist logo">
+            <path d="M6 9h12"/><path d="M8 9V6.8A2.8 2.8 0 0 1 10.8 4h2.4A2.8 2.8 0 0 1 16 6.8V9"/><path d="M5 9h14l-1 10a2 2 0 0 1-2 1.8H8A2 2 0 0 1 6 19z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Party checklist</h1>
+          <div class="sub">Housewarming with the Byrne</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="app">
+    <section class="hero" aria-labelledby="overview-title">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <h2 id="overview-title">Everything in one mobile-friendly list</h2>
+            <p>Tick items off as you shop, search the list quickly, and add anything new on the fly. The list lives only on this page while it stays open.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Checklist controls">
+      <div class="search-wrap">
+        <input id="searchInput" class="field" type="search" placeholder="Search burgers, ice, mixers, plates..." aria-label="Search checklist items">
+        <button id="clearDoneBtn" class="pill-btn" type="button">Clear checked</button>
+      </div>
+      <div class="add-wrap">
+        <input id="addInput" class="field" type="text" placeholder="Add an item, e.g. burger buns" aria-label="Add a new checklist item">
+        <button id="addBtn" class="add-btn" type="button">Add</button>
+      </div>
+    </section>
+
+    <section class="grid" id="categoryGrid" aria-label="Checklist categories"></section>
+    <div class="footer-note">Best on phone or desktop browser. Great for sending as a single link or file.</div>
+  </main>
+
+  <script>
+    const data = [
+      { name: 'Proteins and mains', items: ['Hamburgers (patties)', 'Hot dogs', 'Sausages', 'Corn on the cob', 'Ingredients for beet and goat cheese salad'] },
+      { name: 'Breads and crackers', items: ['Hamburger buns', 'Hot dog buns', 'Crackers'] },
+      { name: 'Produce and garnishes', items: ['Beets', 'Salad greens', 'Fruit', 'Lemons', 'Limes', 'Olives', 'Blue cheese'] },
+      { name: 'Snacks and small bites', items: ['Tortilla', 'Popcorn', 'Chips', 'Other small bites'] },
+      { name: 'Desserts', items: ['Ice cream', 'Additional dessert'] },
+      { name: 'Non-alcoholic drinks', items: ['Bottled water', 'Orange juice', 'Tonic water', 'Club soda', 'Other soft drinks / juices'] },
+      { name: 'Alcohol', items: ['Beer', 'Wine', 'Prosecco', 'Gin', 'Vodka', 'Whiskey'] },
+      { name: 'Barware and drink supplies', items: ['Cups', 'Wine cups / plastic wine glasses', 'Ice (lots)', 'Cooler(s)'] },
+      { name: 'Condiments and seasonings', items: ['Salt', 'Pepper', 'Ketchup', 'Mayonnaise', 'Mustard', 'Pickles'] },
+      { name: 'Disposables and serving', items: ['Plates', 'Cups', 'Forks, knives, spoons', 'Napkins', 'Garbage bags'] },
+      { name: 'Grilling and cooking', items: ['Check grill tools', 'Confirm grill reservation if needed', 'Extra seasoning or oil'] },
+      { name: 'Setup and logistics', items: ['Confirm seating area', 'Count available seats', 'Ask about umbrella / shade'] },
+      { name: 'Games and entertainment', items: ['Board games', 'Other games or activities'] }
+    ];
+
+    const state = {
+      categories: data.map(cat => ({...cat, items: cat.items.map(text => ({ text, done: false, custom: false }))})),
+      filter: ''
+    };
+
+    const grid = document.getElementById('categoryGrid');
+    const searchInput = document.getElementById('searchInput');
+    const addInput = document.getElementById('addInput');
+    const addBtn = document.getElementById('addBtn');
+    const clearDoneBtn = document.getElementById('clearDoneBtn');
+    const stats = document.getElementById('stats');
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+
+    function updateStats() {
+      const all = state.categories.flatMap(c => c.items);
+      const done = all.filter(i => i.done).length;
+      const remaining = all.length - done;
+      stats.innerHTML = `
+        <div class="stat"><strong>${all.length}</strong> total items</div>
+        <div class="stat"><strong>${remaining}</strong> left to buy</div>
+        <div class="stat"><strong>${done}</strong> checked off</div>
+      `;
+    }
+
+    function render() {
+      const q = state.filter.trim().toLowerCase();
+      grid.innerHTML = '';
+      let visibleCount = 0;
+
+      state.categories.forEach((category, catIndex) => {
+        const visibleItems = category.items.filter(item => item.text.toLowerCase().includes(q));
+        if (!visibleItems.length) return;
+        visibleCount += visibleItems.length;
+
+        const doneCount = category.items.filter(item => item.done).length;
+        const card = document.createElement('section');
+        card.className = 'category';
+        card.innerHTML = `
+          <div class="category-header">
+            <div class="category-title">
+              <h2>${category.name}</h2>
+              <div class="count">${doneCount}/${category.items.length} checked</div>
+            </div>
+            <button class="ghost-btn" type="button" data-add-to-cat="${catIndex}">Add here</button>
+          </div>
+          <div class="category-body"></div>
+        `;
+
+        const body = card.querySelector('.category-body');
+        visibleItems.forEach(item => {
+          const itemIndex = category.items.indexOf(item);
+          const row = document.createElement('label');
+          row.className = 'item' + (item.done ? ' done' : '');
+          row.innerHTML = `
+            <input class="check" type="checkbox" ${item.done ? 'checked' : ''} aria-label="Mark ${item.text} complete">
+            <span class="item-text">${item.text}</span>
+            <button class="ghost-btn" type="button" aria-label="Delete ${item.text}">Delete</button>
+          `;
+          const checkbox = row.querySelector('.check');
+          const delBtn = row.querySelector('.ghost-btn');
+          checkbox.addEventListener('change', () => {
+            state.categories[catIndex].items[itemIndex].done = checkbox.checked;
+            updateStats();
+            render();
+          });
+          delBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            state.categories[catIndex].items.splice(itemIndex, 1);
+            updateStats();
+            render();
+          });
+          body.appendChild(row);
+        });
+
+        card.querySelector('[data-add-to-cat]').addEventListener('click', () => {
+          const value = addInput.value.trim();
+          if (!value) {
+            addInput.focus();
+            return;
+          }
+          state.categories[catIndex].items.push({ text: value, done: false, custom: true });
+          addInput.value = '';
+          updateStats();
+          render();
+        });
+
+        grid.appendChild(card);
+      });
+
+      if (visibleCount === 0) {
+        grid.innerHTML = '<div class="category empty">No matching items. Try another search or add a new item.</div>';
+      }
+    }
+
+    function addItemDefault() {
+      const value = addInput.value.trim();
+      if (!value) return;
+      state.categories[0].items.push({ text: value, done: false, custom: true });
+      addInput.value = '';
+      updateStats();
+      render();
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      state.filter = e.target.value;
+      render();
+    });
+
+    addBtn.addEventListener('click', addItemDefault);
+    addInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addItemDefault();
+    });
+
+    clearDoneBtn.addEventListener('click', () => {
+      state.categories = state.categories.map(cat => ({ ...cat, items: cat.items.filter(item => !item.done) }));
+      updateStats();
+      render();
+    });
+
+    (function initTheme(){
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      themeBtn.innerHTML = theme === 'dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      themeBtn.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        themeBtn.innerHTML = theme === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 0 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      });
+    })();
+
+    updateStats();
+    render();
+  </script>
+</body>
+</html>
