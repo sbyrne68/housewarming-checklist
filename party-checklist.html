@@ -144,8 +144,21 @@
       { name: 'Games and entertainment', items: ['Board games', 'Other games or activities'] }
     ];
 
+    function saveState() {
+      localStorage.setItem('housewarming-checklist', JSON.stringify(state.categories));
+    }
+
+    function loadSavedState() {
+      try {
+        const saved = localStorage.getItem('housewarming-checklist');
+        if (saved) return JSON.parse(saved);
+      } catch(e) {}
+      return null;
+    }
+
+    const defaultCategories = data.map(cat => ({...cat, items: cat.items.map(text => ({ text, done: false, custom: false }))}));
     const state = {
-      categories: data.map(cat => ({...cat, items: cat.items.map(text => ({ text, done: false, custom: false }))})),
+      categories: loadSavedState() || defaultCategories,
       filter: ''
     };
 
@@ -207,12 +220,14 @@
           const delBtn = row.querySelector('.ghost-btn');
           checkbox.addEventListener('change', () => {
             state.categories[catIndex].items[itemIndex].done = checkbox.checked;
+            saveState();
             updateStats();
             render();
           });
           delBtn.addEventListener('click', (e) => {
             e.preventDefault();
             state.categories[catIndex].items.splice(itemIndex, 1);
+            saveState();
             updateStats();
             render();
           });
@@ -227,6 +242,7 @@
           }
           state.categories[catIndex].items.push({ text: value, done: false, custom: true });
           addInput.value = '';
+          saveState();
           updateStats();
           render();
         });
@@ -244,6 +260,7 @@
       if (!value) return;
       state.categories[0].items.push({ text: value, done: false, custom: true });
       addInput.value = '';
+      saveState();
       updateStats();
       render();
     }
@@ -260,6 +277,7 @@
 
     clearDoneBtn.addEventListener('click', () => {
       state.categories = state.categories.map(cat => ({ ...cat, items: cat.items.filter(item => !item.done) }));
+      saveState();
       updateStats();
       render();
     });
